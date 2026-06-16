@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NayePankh Foundation — Uplifting Underprivileged People</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f2f0ee;
+      color: #1a1208;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    .page-bg {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fdf8f0 0%, #f0edf8 40%, #edf4fb 100%);
+      overflow: hidden
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      opacity: 0.9
+    }
+
+    .b1 {
+      width: 560px;
+      height: 560px;
+      background: rgba(255, 200, 120, 0.22);
+      top: -120px;
+      left: -100px
+    }
+
+    .b2 {
+      width: 420px;
+      height: 420px;
+      background: rgba(200, 160, 255, 0.18);
+      top: 300px;
+      right: -60px
+    }
+
+    .b3 {
+      width: 340px;
+      height: 340px;
+      background: rgba(120, 210, 255, 0.15);
+      top: 600px;
+      left: 25%
+    }
+
+    .b4 {
+      width: 280px;
+      height: 280px;
+      background: rgba(255, 150, 150, 0.13);
+      bottom: 400px;
+      left: 8%
+    }
+
+    .b5 {
+      width: 240px;
+      height: 240px;
+      background: rgba(140, 230, 180, 0.15);
+      bottom: 150px;
+      right: 12%
+    }
+
+    .b6 {
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 180, 100, 0.12);
+      top: 50%;
+      left: 50%
+    }
+
+    .glass-nav {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      margin: 16px 24px 0;
+      border-radius: 50px;
+      background: rgba(255, 252, 248, 0.65);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 28px rgba(160, 100, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #7c3a00;
+      letter-spacing: -0.01em
+    }
+
+    .nav-logo span {
+      color: #c97b2a
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none
+    }
+
+    .nav-links a {
+      color: #6b5a42;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.15s
+    }
+
+    .nav-links a:hover {
+      color: #7c3a00
+    }
+
+    .nav-donate {
+      background: rgba(180, 90, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 3px 16px rgba(180, 90, 20, 0.28);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-donate:hover {
+      opacity: 0.88;
+      transform: translateY(-1px)
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 88px 40px 64px;
+      text-align: center
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 252, 248, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 220, 160, 0.7);
+      border-radius: 50px;
+      padding: 7px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a05a10;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 14px rgba(180, 90, 20, 0.1);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e08030;
+      opacity: 0.8
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6.5vw, 68px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #1a0e00;
+      margin-bottom: 12px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #b85a10
+    }
+
+    .hero-human-line {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(16px, 2.2vw, 22px);
+      font-style: italic;
+      font-weight: 400;
+      color: #7c5a30;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #6b5a42;
+      max-width: 460px;
+      margin: 0 auto 44px;
+      line-height: 1.75;
+      font-weight: 300
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px
+    }
+
+    .btn-fill {
+      background: rgba(180, 90, 20, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 22px rgba(180, 90, 20, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-fill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(180, 90, 20, 0.36)
+    }
+
+    .btn-outline {
+      background: rgba(255, 252, 248, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(200, 170, 120, 0.5);
+      color: #7c3a00;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 2px 14px rgba(160, 100, 30, 0.08);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 252, 248, 0.88)
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 1px;
+      max-width: 640px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 220, 160, 0.5);
+      background: rgba(200, 170, 120, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 2px 28px rgba(160, 100, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .stat {
+      flex: 1;
+      background: rgba(255, 252, 248, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 20px 14px;
+      text-align: center
+    }
+
+    .stat-n {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a0e00;
+      line-height: 1
+    }
+
+    .stat-n span {
+      color: #c07020
+    }
+
+    .stat-l {
+      font-size: 11px;
+      color: #9a8060;
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.03em
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 40px
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b85a10;
+      margin-bottom: 12px
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #1a0e00;
+      margin-bottom: 14px;
+      max-width: 500px
+    }
+
+    .sec-body {
+      font-size: 15px;
+      color: #6b5a42;
+      line-height: 1.8;
+      max-width: 460px;
+      font-weight: 300
+    }
+
+    .story-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 48px
+    }
+
+    .story-card {
+      background: rgba(255, 252, 248, 0.6);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 230, 180, 0.7);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 2px 20px rgba(160, 100, 30, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 22px 22px 0 0
+    }
+
+    .sc-amber::before {
+      background: linear-gradient(90deg, #f0a040, #f8c878)
+    }
+
+    .sc-rose::before {
+      background: linear-gradient(90deg, #e06080, #f09090)
+    }
+
+    .sc-blue::before {
+      background: linear-gradient(90deg, #4090d0, #80c0f0)
+    }
+
+    .sc-green::before {
+      background: linear-gradient(90deg, #30a860, #70d090)
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 36px rgba(160, 100, 30, 0.13)
+    }
+
+    .sc-icon {
+      font-size: 28px;
+      margin-bottom: 14px
+    }
+
+    .sc-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #1a0e00;
+      line-height: 1;
+      margin-bottom: 2px
+    }
+
+    .sc-lbl {
+      font-size: 13px;
+      color: #8a7050;
+      line-height: 1.5;
+      margin-bottom: 14px
+    }
+
+    .sc-story {
+      font-size: 12px;
+      color: #a08060;
+      line-height: 1.65;
+      font-style: italic;
+      border-top: 1px solid rgba(180, 140, 80, 0.12);
+      padding-top: 12px
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 40px
+    }
+
+    .trust-pill {
+      background: rgba(255, 252, 248, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(220, 200, 160, 0.55);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 12px rgba(160, 100, 30, 0.06);
+    }
+
+    .tp-icon {
+      font-size: 20px;
+      flex-shrink: 0
+    }
+
+    .tp-text {
+      font-size: 12px;
+      color: #6b5a42;
+      line-height: 1.5
+    }
+
+    .tp-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #3a2800;
+      margin-bottom: 1px
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: center
+    }
+
+    .mission-glass {
+      background: rgba(255, 252, 248, 0.58);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 220, 160, 0.6);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 4px 32px rgba(160, 100, 30, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .mitem {
+      display: flex;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(180, 140, 80, 0.1)
+    }
+
+    .mitem:last-child {
+      border-bottom: none;
+      padding-bottom: 0
+    }
+
+    .mdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c07020;
+      margin-top: 5px;
+      flex-shrink: 0;
+      opacity: 0.7
+    }
+
+    .mitem-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2a1800;
+      margin-bottom: 3px
+    }
+
+    .mitem-desc {
+      font-size: 12px;
+      color: #8a7050;
+      line-height: 1.6
+    }
+
+    .faces-row {
+      display: flex;
+      margin-bottom: 12px
+    }
+
+    .face {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 250, 240, 0.9);
+      background: rgba(200, 160, 100, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-left: -8px
+    }
+
+    .face:first-child {
+      margin-left: 0
+    }
+
+    .volunteer-note {
+      font-size: 13px;
+      color: #8a7050;
+      font-style: italic;
+      margin-top: 4px
+    }
+
+    .volunteer-note strong {
+      color: #7c3a00;
+      font-style: normal;
+      font-weight: 600
+    }
+
+    .quote-wrap {
+      background: rgba(255, 252, 248, 0.58);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 220, 160, 0.65);
+      border-radius: 28px;
+      padding: 56px 52px;
+      text-align: center;
+      box-shadow: 0 4px 40px rgba(160, 100, 30, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .qmark {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      line-height: 0.4;
+      color: #c07020;
+      opacity: 0.2;
+      display: block;
+      margin-bottom: 22px
+    }
+
+    .qtext {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(17px, 2.4vw, 24px);
+      font-style: italic;
+      color: #1a0e00;
+      line-height: 1.6;
+      margin-bottom: 26px
+    }
+
+    .qattr {
+      font-size: 13px;
+      color: #9a8060;
+      font-weight: 500
+    }
+
+    .qattr strong {
+      color: #b85a10;
+      font-weight: 600
+    }
+
+    .qsubnote {
+      font-size: 12px;
+      color: #b0987a;
+      margin-top: 10px;
+      font-style: italic
+    }
+
+    .timeline {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 0
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(180, 140, 80, 0.1);
+      align-items: flex-start
+    }
+
+    .tl-item:last-child {
+      border-bottom: none
+    }
+
+    .tl-dot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      padding-top: 4px
+    }
+
+    .tl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #c07020;
+      border: 2px solid rgba(255, 220, 160, 0.8);
+      flex-shrink: 0
+    }
+
+    .tl-line {
+      width: 1px;
+      height: 40px;
+      background: rgba(180, 140, 80, 0.2);
+      margin-top: 4px
+    }
+
+    .tl-year {
+      font-size: 11px;
+      font-weight: 600;
+      color: #b85a10;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+      text-transform: uppercase
+    }
+
+    .tl-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2a1800;
+      margin-bottom: 4px
+    }
+
+    .tl-desc {
+      font-size: 12px;
+      color: #8a7050;
+      line-height: 1.6
+    }
+
+    .join-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 44px
+    }
+
+    .join-card {
+      background: rgba(255, 252, 248, 0.58);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(220, 200, 160, 0.55);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(160, 100, 30, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .join-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(160, 100, 30, 0.12)
+    }
+
+    .jc-icon {
+      font-size: 26px;
+      margin-bottom: 12px
+    }
+
+    .jc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #2a1800;
+      margin-bottom: 7px
+    }
+
+    .jc-desc {
+      font-size: 12px;
+      color: #8a7050;
+      line-height: 1.65
+    }
+
+    .cta-glass {
+      background: rgba(130, 60, 0, 0.86);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid rgba(255, 200, 120, 0.25);
+      border-radius: 28px;
+      padding: 64px 44px;
+      text-align: center;
+      box-shadow: 0 8px 48px rgba(140, 70, 10, 0.28), inset 0 1px 0 rgba(255, 220, 140, 0.18);
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-glass::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 160px;
+      background: radial-gradient(ellipse, rgba(255, 200, 100, 0.12), transparent 70%);
+      pointer-events: none
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      color: #fff8f0;
+      margin-bottom: 10px;
+      line-height: 1.18
+    }
+
+    .cta-human {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(14px, 2vw, 18px);
+      font-style: italic;
+      color: rgba(255, 220, 160, 0.8);
+      margin-bottom: 28px;
+      font-weight: 400
+    }
+
+    .cta-sub {
+      font-size: 14px;
+      color: rgba(255, 200, 140, 0.7);
+      margin-bottom: 36px;
+      font-weight: 300;
+      line-height: 1.65
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .btn-white {
+      background: rgba(255, 252, 245, 0.96);
+      color: #8a3c00;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, opacity 0.2s
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      opacity: 0.92
+    }
+
+    .btn-ghost-w {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff8f0;
+      border: 1px solid rgba(255, 200, 140, 0.35);
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s, background 0.2s
+    }
+
+    .btn-ghost-w:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.18)
+    }
+
+    .cta-contact {
+      margin-top: 22px;
+      font-size: 12px;
+      color: rgba(255, 200, 140, 0.5)
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(180, 140, 80, 0.2);
+      padding: 36px 40px;
+      text-align: center
+    }
+
+    .ft-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #7c3a00;
+      margin-bottom: 10px
+    }
+
+    .ft-tagline {
+      font-size: 12px;
+      color: #9a8060;
+      font-style: italic;
+      margin-bottom: 14px
+    }
+
+    .ft-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px
+    }
+
+    .ft-links a {
+      color: #b0987a;
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.15s
+    }
+
+    .ft-links a:hover {
+      color: #7c3a00
+    }
+
+    .ft-note {
+      font-size: 11px;
+      color: #c8b090
+    }
+
+    .divider {
+      max-width: 860px;
+      margin: 0 auto;
+      height: 1px;
+      background: rgba(180, 140, 80, 0.18)
+    }
+
+    @media(max-width:640px) {
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .glass-nav {
+        margin: 10px 12px 0;
+        padding: 10px 18px
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .hero {
+        padding: 68px 20px 48px
+      }
+
+      .section {
+        padding: 56px 20px
+      }
+
+      .quote-wrap {
+        padding: 32px 20px
+      }
+
+      .cta-glass {
+        padding: 42px 20px
+      }
+
+      .stats-row {
+        flex-wrap: wrap
+      }
+
+      .stat {
+        min-width: calc(50% - 1px)
+      }
+    }
+
+    .theme-toggle {
+      background: rgba(255, 252, 248, 0.5);
+      border: 1px solid rgba(220, 200, 160, 0.5);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 252, 248, 0.9);
+      transform: scale(1.05);
+    }
+
+    body.dark-mode {
+      background: #121212;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .page-bg {
+      background: linear-gradient(160deg, #1a1a1a 0%, #121212 40%, #181818 100%);
+    }
+
+    body.dark-mode .glass-nav {
+      background: rgba(30, 30, 30, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 2px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    body.dark-mode .theme-toggle {
+      background: rgba(40, 40, 40, 0.6);
+      border-color: rgba(200, 150, 80, 0.4);
+    }
+    
+    body.dark-mode .theme-toggle:hover {
+      background: rgba(60, 60, 60, 0.8);
+    }
+
+    body.dark-mode .nav-logo {
+      color: #f0a040;
+    }
+
+    body.dark-mode .nav-links a {
+      color: #b0b0b0;
+    }
+
+    body.dark-mode .nav-links a:hover {
+      color: #f0a040;
+    }
+
+    body.dark-mode .hero-title,
+    body.dark-mode .sec-title,
+    body.dark-mode .stat-n,
+    body.dark-mode .sc-num {
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .hero-human-line,
+    body.dark-mode .hero-sub,
+    body.dark-mode .sec-body {
+      color: #c0c0c0;
+    }
+
+    body.dark-mode .hero-badge {
+      background: rgba(40, 40, 40, 0.8);
+      border: 1px solid rgba(200, 150, 80, 0.3);
+      color: #e0a050;
+    }
+
+    body.dark-mode .btn-outline {
+      background: rgba(40, 40, 40, 0.6);
+      color: #f0a040;
+      border-color: rgba(200, 150, 80, 0.4);
+    }
+
+    body.dark-mode .btn-outline:hover {
+      background: rgba(60, 60, 60, 0.8);
+    }
+
+    body.dark-mode .stats-row {
+      background: rgba(40, 40, 40, 0.4);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .stat {
+      background: rgba(30, 30, 30, 0.6);
+    }
+
+    body.dark-mode .story-card {
+      background: rgba(30, 30, 30, 0.6);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .trust-pill {
+      background: rgba(30, 30, 30, 0.6);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .tp-text strong {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .mission-glass {
+      background: rgba(30, 30, 30, 0.6);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .mitem-title {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .mitem-desc {
+      color: #a0a0a0;
+    }
+
+    body.dark-mode .quote-wrap {
+      background: rgba(30, 30, 30, 0.6);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .qtext {
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .tl-title {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .tl-desc {
+      color: #a0a0a0;
+    }
+
+    body.dark-mode .join-card {
+      background: rgba(30, 30, 30, 0.6);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .jc-title {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .jc-desc {
+      color: #a0a0a0;
+    }
+
+    body.dark-mode .cta-glass {
+      background: rgba(80, 40, 0, 0.86);
+    }
+
+    body.dark-mode .blob {
+      opacity: 0.4;
+    }
+
+    body.dark-mode .face {
+      background: rgba(40, 40, 40, 0.8);
+      border-color: rgba(60, 60, 60, 0.9);
+    }
+
+    body.dark-mode .btn-white {
+      background: #2a2a2a;
+      color: #f0a040;
+    }
+
+    body.dark-mode .btn-ghost-w {
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="blob b5"></div>
+    <div class="blob b6"></div>
+
+    <!-- NAV -->
+    <nav class="glass-nav">
+      <div class="nav-logo">Naye<span>Pankh</span></div>
+      <ul class="nav-links">
+        <li><a href="#impact">Our Impact</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#join">Join Us</a></li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+          <span class="icon-moon">🌙</span>
+          <span class="icon-sun" style="display: none;">☀️</span>
+        </button>
+        <a href="#donate" class="nav-donate">Donate Now</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">UP Govt · 80G &amp; 12A Registered NGO</div>
+      <h1 class="hero-title">It costs nothing<br>to give <em>hope</em></h1>
+      <p class="hero-human-line">"We don't ask for much — just help us with what you can."</p>
+      <p class="hero-sub">A family fed. A child in school. A woman with dignity. Behind every number is a real life
+        changed. Join us.</p>
+      <div class="hero-btns">
+        <a href="#donate" class="btn-fill">Make a Difference Today</a>
+        <a href="#join" class="btn-outline">See How to Help</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-n">2<span>L+</span></div>
+          <div class="stat-l">Real Lives Changed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n"><span>₹1</span></div>
+          <div class="stat-l">Is Enough to Start</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">80<span>G</span></div>
+          <div class="stat-l">Tax Exempted</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">100<span>%</span></div>
+          <div class="stat-l">Student-Driven</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- IMPACT -->
+    <section class="section" id="impact">
+      <div class="container">
+        <div class="eyebrow">Stories Behind the Numbers</div>
+        <h2 class="sec-title">Every statistic is<br>someone's turning point</h2>
+        <p class="sec-body">We don't just count what we've done. We remember who we did it for.</p>
+        <div class="story-strip">
+          <div class="story-card sc-amber">
+            <div class="sc-icon">🍱</div>
+            <div class="sc-num">50,000+</div>
+            <div class="sc-lbl">Meals served, hunger relieved</div>
+            <div class="sc-story">"A child told us it was the first warm meal she'd had in three days. We still think
+              about her."</div>
+          </div>
+          <div class="story-card sc-rose">
+            <div class="sc-icon">📚</div>
+            <div class="sc-num">30,000+</div>
+            <div class="sc-lbl">Children shown the way to school</div>
+            <div class="sc-story">"One boy we helped is now preparing for his class 10 boards. He wants to be an
+              engineer."</div>
+          </div>
+          <div class="story-card sc-blue">
+            <div class="sc-icon">🩺</div>
+            <div class="sc-num">10,000+</div>
+            <div class="sc-lbl">Women given health &amp; dignity</div>
+            <div class="sc-story">"For many women, it was the first time anyone had asked about their wellbeing."</div>
+          </div>
+          <div class="story-card sc-green">
+            <div class="sc-icon">👕</div>
+            <div class="sc-num">15,000+</div>
+            <div class="sc-lbl">Clothes donated before winter</div>
+            <div class="sc-story">"An old man clutched a donated jacket and said: 'God sent you children to us.'"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ABOUT / TRUST -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <div class="eyebrow">Why Trust Us</div>
+            <h2 class="sec-title">Built by students.<br>Verified by the state.</h2>
+            <p class="sec-body" style="margin-bottom:28px">We are young, but we are accountable. Every certificate,
+              every newspaper recognition, every government registration exists because we earned it — through action,
+              not just intention.</p>
+            <div class="trust-row">
+              <div class="trust-pill"><span class="tp-icon">🏛️</span>
+                <div class="tp-text"><strong>UP Govt. Registered</strong>Legally recognized, publicly accountable</div>
+              </div>
+              <div class="trust-pill"><span class="tp-icon">📋</span>
+                <div class="tp-text"><strong>80G &amp; 12A Certified</strong>Your donation is tax-exempt</div>
+              </div>
+              <div class="trust-pill"><span class="tp-icon">📰</span>
+                <div class="tp-text"><strong>Press Recognised</strong>Featured in leading newspapers</div>
+              </div>
+              <div class="trust-pill"><span class="tp-icon">🎓</span>
+                <div class="tp-text"><strong>Student-Led</strong>No salaries. All service.</div>
+              </div>
+            </div>
+          </div>
+          <div class="mission-glass">
+            <div style="margin-bottom:20px">
+              <div class="faces-row">
+                <div class="face">👩</div>
+                <div class="face">👦</div>
+                <div class="face">👨</div>
+                <div class="face">👧</div>
+                <div class="face">🧑</div>
+              </div>
+              <div class="volunteer-note">Joined by <strong>500+ volunteers</strong> who gave their time, not just their
+                money</div>
+            </div>
+            <div class="mitem">
+              <div class="mdot"></div>
+              <div>
+                <div class="mitem-title">Food Security Drives</div>
+                <div class="mitem-desc">Regular community meals ensuring no family sleeps hungry in our cities.</div>
+              </div>
+            </div>
+            <div class="mitem">
+              <div class="mdot"></div>
+              <div>
+                <div class="mitem-title">Education for All</div>
+                <div class="mitem-desc">Free tutoring, books, and school kits for children who can't afford them.</div>
+              </div>
+            </div>
+            <div class="mitem">
+              <div class="mdot"></div>
+              <div>
+                <div class="mitem-title">Women's Dignity</div>
+                <div class="mitem-desc">Sanitary hygiene kits delivered discreetly to underserved women and girls.</div>
+              </div>
+            </div>
+            <div class="mitem">
+              <div class="mdot"></div>
+              <div>
+                <div class="mitem-title">Seasonal Clothing</div>
+                <div class="mitem-desc">Winter drives so the cold does not discriminate by income.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="section">
+      <div class="container">
+        <div class="quote-wrap">
+          <span class="qmark">"</span>
+          <p class="qtext">If we all do something, then together there is no problem that we cannot solve. Service to
+            mankind is the service to God. Let us revolutionise the society — together.</p>
+          <div class="qattr"><strong>Prashant Shukla</strong> &nbsp;·&nbsp; Founder &amp; President, NayePankh
+            Foundation</div>
+          <div class="qsubnote">A student who believed one person could matter — and then proved it.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- JOURNEY -->
+    <section class="section">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <div class="eyebrow">Our Journey</div>
+            <h2 class="sec-title">How we grew<br>from one city to many</h2>
+            <p class="sec-body">Every chapter of this story began with a single student who refused to look away.</p>
+          </div>
+          <div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot-wrap">
+                  <div class="tl-dot"></div>
+                  <div class="tl-line"></div>
+                </div>
+                <div>
+                  <div class="tl-year">The Beginning</div>
+                  <div class="tl-title">Founded in Kanpur</div>
+                  <div class="tl-desc">Started with a single food drive by a group of college students who pooled pocket
+                    money to feed 40 families.</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot-wrap">
+                  <div class="tl-dot"></div>
+                  <div class="tl-line"></div>
+                </div>
+                <div>
+                  <div class="tl-year">Government Recognition</div>
+                  <div class="tl-title">UP Govt. &amp; 80G Registration</div>
+                  <div class="tl-desc">Earned legal status and tax-exemption certification after consistent, transparent
+                    community work.</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot-wrap">
+                  <div class="tl-dot"></div>
+                </div>
+                <div>
+                  <div class="tl-year">Growing Strong</div>
+                  <div class="tl-title">2 Lakh Lives &amp; Expanding</div>
+                  <div class="tl-desc">Now active in Kanpur, Ghaziabad, and multiple cities — with 500+ volunteers and
+                    national press coverage.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- JOIN -->
+    <section class="section" id="join">
+      <div class="container">
+        <div style="text-align:center;max-width:500px;margin:0 auto">
+          <div class="eyebrow">Get Involved</div>
+          <h2 class="sec-title" style="max-width:100%;margin:0 auto 12px">You already care.<br>That's enough to start.
+          </h2>
+          <p class="sec-body" style="max-width:100%;margin:0 auto">The hardest part is deciding. Once you do, we'll show
+            you exactly how to help.</p>
+        </div>
+        <div class="join-grid">
+          <div class="join-card">
+            <div class="jc-icon">💸</div>
+            <div class="jc-title">Donate</div>
+            <div class="jc-desc">Even ₹100 buys a child school supplies. Your donation is tax-free under 80G.</div>
+          </div>
+          <div class="join-card">
+            <div class="jc-icon">🙌</div>
+            <div class="jc-title">Volunteer</div>
+            <div class="jc-desc">Show up. That's it. We'll take care of the rest. Any city, any skill level.</div>
+          </div>
+          <div class="join-card">
+            <div class="jc-icon">🧠</div>
+            <div class="jc-title">Share a Skill</div>
+            <div class="jc-desc">Teach something. Design something. Your expertise changes lives.</div>
+          </div>
+          <div class="join-card">
+            <div class="jc-icon">📢</div>
+            <div class="jc-title">Tell Someone</div>
+            <div class="jc-desc">One conversation, one share — it could bring us our next volunteer or donor.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="donate">
+      <div class="container">
+        <div class="cta-glass">
+          <h2 class="cta-title">Someone out there<br>is waiting for you</h2>
+          <p class="cta-human">They don't know your name. But your donation will change their life.</p>
+          <p class="cta-sub">100% student-run. Government registered. Every rupee accounted for.<br>Your donation is
+            tax-exempt under Section 80G of the Income Tax Act.</p>
+          <div class="cta-btns">
+            <a href="https://nayepankh.com/donate" class="btn-white">Donate Now</a>
+            <a href="mailto:contact@nayepankh.com" class="btn-ghost-w">Talk to Us</a>
+          </div>
+          <p class="cta-contact">📞 +91-8318500748 &nbsp;·&nbsp; ✉️ contact@nayepankh.com</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-logo">NayePankh Foundation</div>
+      <div class="ft-tagline">"New Wings for those who need to fly."</div>
+      <div class="ft-links">
+        <a href="https://nayepankh.com/about-us">About</a>
+        <a href="https://nayepankh.com/our-certificates">Certificates</a>
+        <a href="https://nayepankh.com/newspaper-recognition">Press</a>
+        <a href="https://nayepankh.com/donate">Donate</a>
+        <a href="https://nayepankh.com/contact-us">Contact</a>
+        <a href="https://nayepankh.com/privacy-policy">Privacy</a>
+      </div>
+      <p class="ft-note">© 2024 NayePankh Foundation · UP Govt. Registered · 80G &amp; 12A Certified · Made with heart
+        by students, for humanity</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const iconMoon = document.querySelector('.icon-moon');
+    const iconSun = document.querySelector('.icon-sun');
+    const body = document.body;
+
+    // Check saved theme or OS preference
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      body.classList.add('dark-mode');
+      iconMoon.style.display = 'none';
+      iconSun.style.display = 'inline';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+        iconMoon.style.display = 'none';
+        iconSun.style.display = 'inline';
+      } else {
+        localStorage.setItem('theme', 'light');
+        iconMoon.style.display = 'inline';
+        iconSun.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+
+</html>
